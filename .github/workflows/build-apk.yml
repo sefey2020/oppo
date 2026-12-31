@@ -13,7 +13,14 @@ jobs:
       - name: Unzip project
         run: |
           mkdir -p project
-          unzip -o OPPO_AI_Mind_Pro_Android_Project.zip -d project
+          ZIP=$(find . -maxdepth 3 -name "*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "NO ZIP FOUND! Files in repo:"
+            ls -la
+            exit 1
+          fi
+          echo "Found zip: $ZIP"
+          unzip -o "$ZIP" -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
