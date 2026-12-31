@@ -21,6 +21,7 @@ jobs:
           fi
           echo "Found zip: $ZIP"
           unzip -o "$ZIP" -d project
+          sed -i 's/applicationId = "com.oppo.aimind"/applicationId = "com.sefey.aimindpro"/' project/app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
